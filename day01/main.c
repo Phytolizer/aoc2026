@@ -67,8 +67,12 @@ void mapadd(struct map *m, int id) {
     m->nfilled++;
 }
 
-int main() {
-    TextSpan contents = read_entire_file("input.txt");
+int main(int argc, char *argv[]) {
+    if (argc < 2) {
+        fprintf(stderr, "Usage: %s <input>\n", argv[0]);
+        return 1;
+    }
+    TextSpan contents = read_entire_file(argv[1]);
     TextSpan rest = contents;
     struct qent *q = NULL;
     size_t len = 0, cap = 0;
