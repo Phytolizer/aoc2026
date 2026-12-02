@@ -1,6 +1,9 @@
 #!/bin/sh
 
-DAYS=$(find . -maxdepth 1 -name 'day??')
+if [ $SANITIZE ]; then
+    CFLAGS="${CFLAGS} -fsanitize=address,undefined -g"
+    LDFLAGS="${LDFLAGS} -fsanitize=address,undefined"
+fi
 
 CFLAGS="${CFLAGS} -Icommon -std=c23 -Wall -Wextra -Wpedantic"
 
@@ -11,8 +14,9 @@ done
 
 ar rcs common/libcommon.a common/*.o
 echo Built libcommon
-
 LDFLAGS="${LDFLAGS} -Lcommon -lcommon"
+
+DAYS=$(find . -maxdepth 1 -name 'day??')
 for day in $DAYS; do
     day=$(basename $day)
     echo cc $day/*.o -o $day/$day.bin $LDFLAGS
