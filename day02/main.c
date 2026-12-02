@@ -3,6 +3,7 @@
 #include <assert.h>
 #include <stddef.h>
 #include <stdio.h>
+#include <stdlib.h>
 
 static int color_pos(char c) {
     switch (c) {
@@ -68,4 +69,6 @@ int main(int argc, char *argv[]) {
     }
 
     printf("ANSWER2: %zu\n", distance);
+
+    free(contents.p);
 }
