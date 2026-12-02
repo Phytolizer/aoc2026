@@ -1,6 +1,6 @@
 #include <stdio.h>
 
-#include "../common/fileutil.h"
+#include "fileutil.h"
 
 #include <stdlib.h>
 
