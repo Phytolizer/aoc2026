@@ -92,22 +92,20 @@ int main(int argc, char *argv[]) {
         for (size_t j = 0; j < 3; j++) {
             if (m.entries[i].freq > best3[j].freq) {
                 // copy forward
-                if (j < 2) {
-                    for (size_t k = 3; k > j; k--) {
-                        best3[k - 1] = best3[k - 2];
-                    }
+                for (size_t k = 3; k - 1 > j; k--) {
+                    best3[k - 1] = best3[k - 2];
                 }
                 // replace
                 best3[j] = m.entries[i];
                 break;
             }
+        }
 
+        for (size_t j = 0; j < 3; j++) {
             if (m.entries[i].freq < worst3[j].freq || worst3[j].freq == 0) {
                 // copy forward
-                if (j < 2) {
-                    for (size_t k = 3; k > j; k--) {
-                        worst3[k - 1] = worst3[k - 2];
-                    }
+                for (size_t k = 3; k > j; k--) {
+                    worst3[k - 1] = worst3[k - 2];
                 }
                 // replace
                 worst3[j] = m.entries[i];
