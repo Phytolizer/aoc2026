@@ -1,3 +1,6 @@
+// fileutil.h
+//
+// Useful functions for handling files.
 #ifndef FILEUTIL_H_
 #define FILEUTIL_H_
 

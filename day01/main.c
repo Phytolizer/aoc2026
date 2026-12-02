@@ -4,11 +4,15 @@
 
 #include <stdlib.h>
 
+// Strategy: build frequency map, then pick the extremes.
+
 struct entry {
     int id;
+    // when 0, this entry does not exist
     size_t freq;
 };
 
+// This is a "hash map" (no actual hashing)
 struct map {
     struct entry *entries;
     size_t nfilled;
@@ -23,9 +27,14 @@ void mapinit(struct map *m) {
 
 void mapfree(struct map *m) {
     free(m->entries);
+    m->entries = nullptr;
+    m->nfilled = 0;
+    m->capacity = 0;
 }
 
+// result either has the id requested, or should be filled with a new entry
 struct entry *mapfind(struct entry *entries, size_t capacity, int id) {
+    // "hash function"
     size_t pos = (size_t)id % capacity;
     while (entries[pos].freq != 0 && entries[pos].id != id) {
         pos = (pos + 1) % capacity;
@@ -57,8 +66,9 @@ void mapadd(struct map *m, int id) {
 
     // must add entry
     if (m->nfilled * 4 / 3 >= m->capacity) {
+        // too full
         maprehash(m);
-        // insertion pos probably moved
+        // redetermine insertion pos
         ent = mapfind(m->entries, m->capacity, id);
     }
 
@@ -102,7 +112,7 @@ int main(int argc, char *argv[]) {
         for (size_t j = 0; j < 3; j++) {
             if (m.entries[i].freq < worst3[j].freq || worst3[j].freq == 0) {
                 // copy forward
-                for (size_t k = 3; k > j; k--) {
+                for (size_t k = 3; k - 1 > j; k--) {
                     worst3[k - 1] = worst3[k - 2];
                 }
                 // replace
@@ -125,4 +135,5 @@ int main(int argc, char *argv[]) {
     printf("ANSWER2: %d\n", worst3[0].id * worst3[1].id * worst3[2].id);
 
     mapfree(&m);
+    free(contents.p);
 }

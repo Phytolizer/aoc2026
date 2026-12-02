@@ -1,3 +1,7 @@
+// span.h
+//
+// Simple text+length struct for easier string handling, incl. non-destructive
+// splitting by lines. Functions of note are span_next_line() and span_to_int().
 #ifndef SPAN_H_
 #define SPAN_H_
 

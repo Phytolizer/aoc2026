@@ -1,12 +1,26 @@
+// darray.h
+//
+// Macro implementation of a dynamic array.
+// Arguments are split to avoid depending on a particular struct.
+// Uses assert() to handle realloc failure.
 #ifndef DARRAY_H_
 #define DARRAY_H_
+
+#ifndef DARRAY_GROW_FACTOR
+#define DARRAY_GROW_FACTOR 2
+#endif
+
+// Capacity used when `cap` is zero.
+#ifndef DARRAY_FIRST_CAPACITY
+#define DARRAY_FIRST_CAPACITY 8
+#endif
 
 #include <assert.h>
 
 #define DARRAY_APPEND(items, len, cap, item) \
     do { \
         if ((len) >= (cap)) { \
-            (cap) = (cap) ? (cap)*2 : 8; \
+            (cap) = (cap) ? (cap)*DARRAY_GROW_FACTOR : DARRAY_FIRST_CAPACITY; \
             items = realloc((items), (cap) * sizeof *(items)); \
             assert(items); \
         } \
@@ -18,7 +32,7 @@
         size_t n_ = (more_len); \
         if (n_ > (cap) - (len)) { \
             while (n_ > (cap) - (len)) { \
-                (cap) = (cap) ? (cap)*2 : 8; \
+                (cap) = (cap) ? (cap)*DARRAY_GROW_FACTOR : DARRAY_FIRST_CAPACITY; \
             } \
             (items) = realloc((items), (cap) * sizeof *(items)); \
             assert(items); \
