@@ -1,5 +1,7 @@
 #!/bin/sh
 
+cd "$(dirname "$0")"
+
 if [ $SANITIZE ]; then
     CFLAGS="${CFLAGS} -fsanitize=address,undefined -g"
     LDFLAGS="${LDFLAGS} -fsanitize=address,undefined"
