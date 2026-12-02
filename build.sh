@@ -15,7 +15,7 @@ echo Built libcommon
 LDFLAGS="${LDFLAGS} -Lcommon -lcommon"
 for day in $DAYS; do
     day=$(basename $day)
-    echo cc $LDFLAGS $day/*.o -o $day/$day.bin
+    echo cc $day/*.o -o $day/$day.bin $LDFLAGS
     cc $day/*.o -o $day/$day.bin $LDFLAGS
 done
 
