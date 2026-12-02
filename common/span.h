@@ -50,10 +50,10 @@ static inline size_t span_run_length(TextSpan s, TextSpan set, bool memb) {
     bool in_set[UCHAR_MAX+1] = {};
 
     for (size_t i = 0; i < set.n; i++)
-        in_set[set.p[i]] = true;
+        in_set[(size_t)set.p[i]] = true;
 
     size_t i = 0;
-    while (i < s.n && in_set[s.p[i]] == memb)
+    while (i < s.n && in_set[(size_t)s.p[i]] == memb)
         i++;
     return i;
 }

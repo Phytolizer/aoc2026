@@ -2,7 +2,7 @@
 
 DAYS=$(find . -maxdepth 1 -name 'day??')
 
-CFLAGS="${CFLAGS} -Icommon -std=c23"
+CFLAGS="${CFLAGS} -Icommon -std=c23 -Wall -Wextra -Wpedantic"
 
 for cfile in $(find . -name '*.c'); do
     ofile=${cfile%.c}.o

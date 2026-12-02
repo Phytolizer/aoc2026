@@ -74,8 +74,6 @@ int main(int argc, char *argv[]) {
     }
     TextSpan contents = read_entire_file(argv[1]);
     TextSpan rest = contents;
-    struct qent *q = NULL;
-    size_t len = 0, cap = 0;
     struct map m;
     mapinit(&m);
     for (TextSpan line = span_next_line(&rest); rest.n || line.n; line = span_next_line(&rest)) {
