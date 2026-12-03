@@ -1,6 +1,9 @@
 #!/bin/sh
 
 cd "$(dirname "$0")"
+if [ ! "$CC" ]; then
+    CC=cc
+fi
 
 if [ $SANITIZE ]; then
     CFLAGS="${CFLAGS} -fsanitize=address,undefined -g"
@@ -21,8 +24,8 @@ LDFLAGS="${LDFLAGS} -Lcommon -lcommon"
 DAYS=$(find . -maxdepth 1 -name 'day??')
 for day in $DAYS; do
     day=$(basename $day)
-    echo cc $day/*.o -o $day/$day.bin $LDFLAGS
-    cc $day/*.o -o $day/$day.bin $LDFLAGS
+    echo $CC $day/*.o -o $day/$day.bin $LDFLAGS
+    $CC $day/*.o -o $day/$day.bin $LDFLAGS
 done
 
 echo All done!
