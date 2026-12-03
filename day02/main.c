@@ -23,7 +23,7 @@ static int color_pos(char c) {
     return -1;
 }
 
-size_t step_size(int robot_pos, int color) {
+static size_t step_size(int robot_pos, int color) {
     if (robot_pos < color)
         return color - robot_pos;
     else

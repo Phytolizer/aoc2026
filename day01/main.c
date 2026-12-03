@@ -19,13 +19,13 @@ struct map {
     size_t capacity;
 };
 
-void mapinit(struct map *m) {
+static void mapinit(struct map *m) {
     m->capacity = 8;
     m->entries = calloc(m->capacity, sizeof(struct entry));
     m->nfilled = 0;
 }
 
-void mapfree(struct map *m) {
+static void mapfree(struct map *m) {
     free(m->entries);
     m->entries = nullptr;
     m->nfilled = 0;
@@ -33,7 +33,7 @@ void mapfree(struct map *m) {
 }
 
 // result either has the id requested, or should be filled with a new entry
-struct entry *mapfind(struct entry *entries, size_t capacity, int id) {
+static struct entry *mapfind(struct entry *entries, size_t capacity, int id) {
     // "hash function"
     size_t pos = (size_t)id % capacity;
     while (entries[pos].freq != 0 && entries[pos].id != id) {
@@ -42,7 +42,7 @@ struct entry *mapfind(struct entry *entries, size_t capacity, int id) {
     return &entries[pos];
 }
 
-void maprehash(struct map *m) {
+static void maprehash(struct map *m) {
     size_t newcap = m->capacity * 2;
     struct entry *newents = calloc(newcap, sizeof(struct entry));
     for (size_t i = 0; i < m->capacity; i++) {
@@ -56,7 +56,7 @@ void maprehash(struct map *m) {
     m->capacity = newcap;
 }
 
-void mapadd(struct map *m, int id) {
+static void mapadd(struct map *m, int id) {
     struct entry *ent = mapfind(m->entries, m->capacity, id);
     if (ent->id == id) {
         // found
